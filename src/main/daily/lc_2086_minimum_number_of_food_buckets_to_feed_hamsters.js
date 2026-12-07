@@ -1,0 +1,25 @@
+minimumBuckets = function (street) {
+    const arr = street.split('')
+    let buckets = 0
+
+    for (let i = 0; i < arr.length; i++) {
+
+        if (arr[i] !== 'H') continue
+        if (i > 0 && arr[i - 1] === 'B') continue
+
+        if (i + 1 < arr.length && arr[i + 1] === '.') {
+            arr[i + 1] = 'B'
+            buckets++
+        } else if (i > 0 && arr[i - 1] === '.') {
+            arr[i - 1] = 'B'
+            buckets++
+        } else {
+            return -1
+        }
+    }
+
+    return buckets
+}
+
+const hamsters = "H..H"
+console.log(minimumBuckets(hamsters))
